@@ -4,11 +4,9 @@ const fb = @import("framebuffer.zig");
 
 const Vector2 = rl.Vector2;
 
-const poly1 = [_]Vector2{
-    .{ .x = 165, .y = 380 }, .{ .x = 185, .y = 360 }, .{ .x = 180, .y = 330 },
-    .{ .x = 207, .y = 345 }, .{ .x = 233, .y = 330 }, .{ .x = 230, .y = 360 },
-    .{ .x = 250, .y = 380 }, .{ .x = 220, .y = 385 }, .{ .x = 205, .y = 410 },
-    .{ .x = 193, .y = 383 },
+const poly2 = [_]Vector2{
+    .{ .x = 321, .y = 335 }, .{ .x = 288, .y = 286 },
+    .{ .x = 339, .y = 251 }, .{ .x = 374, .y = 302 },
 };
 
 pub fn main(_: std.process.Init) !void {
@@ -25,8 +23,8 @@ pub fn main(_: std.process.Init) !void {
     while (!rl.windowShouldClose()) {
         framebuffer.clear();
 
-        framebuffer.fillPolygon(&poly1, rl.Color.yellow);
-        framebuffer.drawPolygonOutline(&poly1, .{ .r = 255, .g = 255, .b = 255, .a = 255 });
+        framebuffer.fillPolygon(&poly2, rl.Color.blue);
+        framebuffer.drawPolygonOutline(&poly2, .{ .r = 255, .g = 255, .b = 255, .a = 255 });
 
         try framebuffer.swap();
 
