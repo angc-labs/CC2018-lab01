@@ -4,9 +4,8 @@ const fb = @import("framebuffer.zig");
 
 const Vector2 = rl.Vector2;
 
-const poly2 = [_]Vector2{
-    .{ .x = 321, .y = 335 }, .{ .x = 288, .y = 286 },
-    .{ .x = 339, .y = 251 }, .{ .x = 374, .y = 302 },
+const poly3 = [_]Vector2{
+    .{ .x = 377, .y = 249 }, .{ .x = 411, .y = 197 }, .{ .x = 436, .y = 249 },
 };
 
 pub fn main(_: std.process.Init) !void {
@@ -23,8 +22,8 @@ pub fn main(_: std.process.Init) !void {
     while (!rl.windowShouldClose()) {
         framebuffer.clear();
 
-        framebuffer.fillPolygon(&poly2, rl.Color.blue);
-        framebuffer.drawPolygonOutline(&poly2, .{ .r = 255, .g = 255, .b = 255, .a = 255 });
+        framebuffer.fillPolygon(&poly3, rl.Color.red);
+        framebuffer.drawPolygonOutline(&poly3, .{ .r = 255, .g = 255, .b = 255, .a = 255 });
 
         try framebuffer.swap();
 
